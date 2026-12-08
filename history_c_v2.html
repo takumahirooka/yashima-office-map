@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沿革 | 八洲薬品株式会社</title>
+<style>
+html, body { margin: 0; }
+
+.yashima-history {
+  --blue: #1463a5;
+  --ink: #182735;
+  --muted: #526173;
+  --line: #4281b5;
+  --rule: #dbe4ed;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo,
+        "Noto Sans CJK JP", sans-serif;
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--jp);
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: left;
+}
+.yashima-history, .yashima-history *, .yashima-history *::before,
+.yashima-history *::after { box-sizing: border-box; }
+.yashima-history .timeline {
+  --date-width: 190px;
+  --axis-gap: 35px;
+  --dot-y: 28px;
+  position: relative;
+  width: min(100% - 88px, 1030px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.yashima-history .history-section { padding: 24px 0; }
+.yashima-history .entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date-width) minmax(0, 1fr);
+  column-gap: calc(var(--axis-gap) * 2);
+  min-height: 105px;
+  padding-bottom: 30px;
+}
+.yashima-history .entry:last-child { min-height: auto; padding-bottom: 0; }
+.yashima-history .entry::before,
+.yashima-history .entry::after {
+  position: absolute;
+  left: calc(var(--date-width) + var(--axis-gap));
+  content: "";
+}
+.yashima-history .entry:not(:last-child)::before {
+  top: var(--dot-y);
+  bottom: calc(-1 * var(--dot-y));
+  border-left: 1px solid var(--line);
+}
+.yashima-history .entry::after {
+  z-index: 1;
+  top: var(--dot-y);
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--blue);
+  border-radius: 50%;
+  background: #fff;
+}
+.yashima-history .entry:first-child::after {
+  width: 13px;
+  height: 13px;
+  background: var(--blue);
+  outline: 1px solid var(--blue);
+  outline-offset: 3px;
+}
+.yashima-history .date { display: block; min-width: 0; }
+.yashima-history .year {
+  display: block;
+  color: var(--blue);
+  font: 500 53px/.98 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.065em;
+}
+.yashima-history .entry:first-child .year { font-weight: 700; }
+.yashima-history .era {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: .055em;
+}
+.yashima-history .event {
+  min-width: 0;
+  margin: 0;
+  padding-top: 14px;
+  line-height: 1.8;
+  letter-spacing: .035em;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.yashima-history .entry:first-child .event { font-weight: 700; }
+
+.yashima-history .timeline { --date-width: 176px; --axis-gap: 35px; max-width: 1030px; }
+.yashima-history .entry { min-height: 113px; }
+.yashima-history .event { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+.yashima-history .entry:last-child .event { padding-bottom: 0; border-bottom: 0; }
+
+@media (max-width: 767px) {
+  .yashima-history .timeline { --dot-y: 20px; width: calc(100% - 48px); max-width: 460px; }
+  .yashima-history .entry { display: block; min-height: 0; padding: 0 0 29px 25px; }
+  .yashima-history .entry::before, .yashima-history .entry::after { left: 2px; }
+  .yashima-history .date { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 13px; text-align: left; }
+  .yashima-history .year { font-size: 41px; }
+  .yashima-history .era { margin: 0; }
+  .yashima-history .event { padding-top: 10px; }
+}
+</style>
+</head>
+<body>
+<main class="yashima-history" lang="ja">
+  <section class="history-section">
+    <ol class="timeline" role="list">
+      <li class="entry">
+        <time class="date" datetime="1948-04">
+          <span class="year">1948</span>
+          <span class="era">昭和23年4月</span>
+        </time>
+        <p class="event">大阪市西区京町堀にて営業開始</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="1967-04">
+          <span class="year">1967</span>
+          <span class="era">昭和42年4月</span>
+        </time>
+        <p class="event">池田市に池田営業所を開設</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="1968-02">
+          <span class="year">1968</span>
+          <span class="era">昭和43年2月</span>
+        </time>
+        <p class="event">八尾市に大阪工場を開設</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="1970-02">
+          <span class="year">1970</span>
+          <span class="era">昭和45年2月</span>
+        </time>
+        <p class="event">堺市に堺営業所を開設</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="1972-06">
+          <span class="year">1972</span>
+          <span class="era">昭和47年6月</span>
+        </time>
+        <p class="event">大東市に大東営業所を開設</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="1980-04">
+          <span class="year">1980</span>
+          <span class="era">昭和55年4月</span>
+        </time>
+        <p class="event">和歌山市に和歌山営業所を開設</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="1985-05">
+          <span class="year">1985</span>
+          <span class="era">昭和60年5月</span>
+        </time>
+        <p class="event">箕面市に本社を新築移転<br>池田営業所・大東営業所を統合</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="1994-08">
+          <span class="year">1994</span>
+          <span class="era">平成6年8月</span>
+        </time>
+        <p class="event">大東市に京阪奈営業所を開設</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="2002-04">
+          <span class="year">2002</span>
+          <span class="era">平成14年4月</span>
+        </time>
+        <p class="event">神戸市に神戸連絡所を開設</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="2006-05">
+          <span class="year">2006</span>
+          <span class="era">平成18年5月</span>
+        </time>
+        <p class="event">現在地に本社を新築移転<br>神戸連絡所を神戸営業所に名称変更</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="2010-06">
+          <span class="year">2010</span>
+          <span class="era">平成22年6月</span>
+        </time>
+        <p class="event">京都市に京都連絡所を開設</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="2010-10">
+          <span class="year">2010</span>
+          <span class="era">平成22年10月</span>
+        </time>
+        <p class="event">京都連絡所を京都営業所に名称変更</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="2014-10">
+          <span class="year">2014</span>
+          <span class="era">平成26年10月</span>
+        </time>
+        <p class="event">資本金3,415万円に増資</p>
+      </li>
+      <li class="entry">
+        <time class="date" datetime="2019-05">
+          <span class="year">2019</span>
+          <span class="era">令和元年5月</span>
+        </time>
+        <p class="event">京都営業所を本社及び京阪奈営業所に統合</p>
+      </li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
