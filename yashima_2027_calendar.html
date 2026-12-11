@@ -24,13 +24,13 @@
 <script>
 // 添付された2027年年間カレンダーの赤丸（会社指定の休業日）を月ごとに転記。
 const closed = {
-  1:[1,2,4,9,16,23,30],2:[6,13,20,27],3:[6,13,20,27],
+  1:[1,2,4,9,16,23,30],2:[6,13,27],3:[6,13,20,27],
   4:[3,10,17,24],5:[1,8,15,29],6:[5,12,19,26],
   7:[3,10,17,24,31],8:[7,10,12,13,14,28],9:[4,11,18,25],
   10:[2,9,16,23,30],11:[6,13,27],12:[4,11,18,25,30,31]
 };
 // 添付画像で青い四角枠で示されている日付。
-const special = {5:[22],8:[21],11:[20]};
+const special = {2:[20],5:[22],8:[21],11:[20]};
 // 2027年の日本の祝日・振替休日（画像で赤文字になっている日付に対応）。
 const holidayNames = {
  '1-1':'元日','1-11':'成人の日','2-11':'建国記念の日','2-23':'天皇誕生日',
@@ -57,8 +57,22 @@ for(let month=1;month<=12;month++){
  }
  article.appendChild(grid);target.appendChild(article);
 }
-// STUDIO iframe内でコンテンツが余白なく収まるよう、親ページへ高さを通知。
-(function(){const report=()=>{const h=Math.ceil(document.documentElement.scrollHeight);window.parent.postMessage({type:'YASHIMA_CALENDAR_HEIGHT',height:h},'*')};window.addEventListener('load',report);window.addEventListener('resize',report);if('ResizeObserver'in window){new ResizeObserver(report).observe(document.body)}report()})();
+// iframeの表示高に左右されない、カレンダー本体の高さを親ページへ通知。
+(function () {
+ const wrapper = document.querySelector('.wrapper');
+ const report = () => {
+  const height = Math.ceil(wrapper.getBoundingClientRect().height);
+  window.parent.postMessage({type:'YASHIMA_CALENDAR_HEIGHT',height}, '*');
+ };
+ if (window.parent === window) return;
+ window.addEventListener('load', report);
+ window.addEventListener('resize', report);
+ if ('ResizeObserver' in window) {
+  new ResizeObserver(report).observe(wrapper);
+ }
+ if (document.fonts) document.fonts.ready.then(report);
+ report();
+})();
 </script>
 </body>
 </html>
